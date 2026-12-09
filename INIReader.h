@@ -8,6 +8,10 @@
 #include <unordered_map>
 #include <vector>
 
+#ifndef INIREADER_IGNORE_TRAILING_NUL
+#define INIREADER_IGNORE_TRAILING_NUL 1
+#endif
+
 namespace INIReader
 {
 
@@ -731,6 +735,16 @@ private:
                         }
                         //remove the last space of v
                         rstrip(v, suf);
+#if INIREADER_IGNORE_TRAILING_NUL
+                        if (!v.empty() && v.back() == '\0')
+                        {
+                            do
+                            {
+                                v.pop_back();
+                                ++suf;
+                            } while (!v.empty() && (v.back() == '\0' || v.back() == ' ' || v.back() == '\t'));
+                        }
+#endif
                         if (suf)
                         {
                             o_begin -= suf;

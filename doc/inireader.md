@@ -6,6 +6,15 @@ Read and write ini file. Modified from <https://github.com/benhoyt/inih>. The wr
 
 用于读写 ini 文件。基于 <https://github.com/benhoyt/inih> 修改而来，写入速度很快。
 
+By default, trailing NUL bytes (`\0`) at the end of parsed values are ignored (including whitespace adjacent to them). Embedded NUL bytes are preserved. Define `INIREADER_IGNORE_TRAILING_NUL` as `0` before including `INIReader.h` to retain the original behavior.
+
+默认忽略解析值末尾的 NUL 字节（`\0`，及其相邻的尾部空白）；值中间的 NUL 保留。如需保留原行为，在包含 `INIReader.h` 前将 `INIREADER_IGNORE_TRAILING_NUL` 定义为 `0`：
+
+```cpp
+#define INIREADER_IGNORE_TRAILING_NUL 0
+#include "INIReader.h"
+```
+
 ## Read an ini file
 
 ## 读取 ini 文件
