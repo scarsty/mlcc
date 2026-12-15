@@ -127,17 +127,26 @@ int get_free_mem_by_luid(LUID_PTR luid_ptr, size_t* physical, size_t* shared)
     return 0;
 }
 
-float get_temperature_by_luid(LUID_PTR luid_ptr)
+bool query_temperature_by_luid(LUID_PTR luid_ptr, float& temperature)
 {
     D3DKMT_QUERYSTATISTICS queryStatistics{};
     queryStatistics.Type = D3DKMT_QUERYSTATISTICS_PHYSICAL_ADAPTER;
     queryStatistics.AdapterLuid = *(LUID*)luid_ptr;
     if (D3DKMTQueryStatistics(&queryStatistics))
     {
-        //printf("D3DKMTQueryStatistics failed with %d\n", ret);
-        return 1;
+        return false;
     }
-    return queryStatistics.QueryResult.PhysAdapterInformation.AdapterPerfData.Temperature / 10.0;
+    const auto reading = queryStatistics.QueryResult.PhysAdapterInformation.AdapterPerfData.Temperature;
+    if (reading == 0) { return false; }
+    temperature = reading / 10.0f;
+    return true;
+}
+
+float get_temperature_by_luid(LUID_PTR luid_ptr)
+{
+    float temperature = 1;
+    query_temperature_by_luid(luid_ptr, temperature);
+    return temperature;
 }
 
 int get_free_mem_by_pcibus(int pcibus, size_t* resident, size_t* shared)

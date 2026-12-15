@@ -26,6 +26,7 @@ int get_free_mem_by_luid(LUID_PTR luid_ptr, size_t* physical, size_t* shared);
 
 // GPU Temperature
 float get_temperature_by_luid(LUID_PTR luid_ptr);
+bool query_temperature_by_luid(LUID_PTR luid_ptr, float& temperature);
 
 // GPU Device Memory Usage by PCIBus
 int get_free_mem_by_pcibus(int pcibus, size_t* resident, size_t* shared);
